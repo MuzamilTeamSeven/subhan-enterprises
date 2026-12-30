@@ -48,6 +48,8 @@ const columns = [
     title: "Our Products",
     links: [
       { label: "125cc Sports Raptor", href: "/products/125cc-sports-raptor" },
+      { label: "Titan 1 250CC", href: "/products/titan-1-250cc" },
+      { label: "Titan 2 250CC", href: "/products/titan-2-250cc" },
       { label: "250cc Monster ATV", href: "/products/250cc-monster-atv" },
       { label: "150cc Audi-Style ATV", href: "/products/150cc-audi-style-atv" },
       { label: "124cc Six Plus Mini Sports Raptor", href: "/products/70cc-mini-kids-atv" },
