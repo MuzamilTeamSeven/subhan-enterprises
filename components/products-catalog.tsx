@@ -200,7 +200,7 @@ export function ProductsCatalog({ initialCategory = "all" }: { initialCategory?:
       </div>
 
       <div className="border-t border-border pt-5">
-        <h3 className="text-sm font-bold text-foreground">Gear &amp; Parts</h3>
+        <h3 className="text-sm font-bold text-foreground">Accessories &amp; Parts</h3>
         <div className="mt-3 flex flex-col gap-2">
           {gearAndPartsBrands.map((brand) => (
             <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-muted-foreground">
