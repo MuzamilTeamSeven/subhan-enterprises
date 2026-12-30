@@ -27,8 +27,14 @@ const sortOptions: { key: SortKey; label: string }[] = [
 
 const catalogProducts = products.filter((product) => product.isCatalogVisible !== false)
 const brands = Array.from(
-  new Set(catalogProducts.map((product) => product.brand).filter((brand): brand is string => Boolean(brand))),
+  new Set(
+    catalogProducts
+      .filter((product) => product.category === "atv")
+      .map((product) => product.brand)
+      .filter((brand): brand is string => Boolean(brand)),
+  ),
 ).sort()
+const gearAndPartsBrands = ["Gear", "Parts"]
 
 export function ProductsCatalog({ initialCategory = "all" }: { initialCategory?: CategoryFilter }) {
   const [category, setCategory] = useState<CategoryFilter>(initialCategory)
@@ -172,6 +178,31 @@ export function ProductsCatalog({ initialCategory = "all" }: { initialCategory?:
         <h3 className="text-sm font-bold text-foreground">Brand</h3>
         <div className="mt-3 flex flex-col gap-2">
           {brands.map((brand) => (
+            <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-muted-foreground">
+              <span
+                className={`flex h-4.5 w-4.5 items-center justify-center rounded border transition ${
+                  selectedBrands.includes(brand) ? "border-primary bg-primary text-primary-foreground" : "border-border"
+                }`}
+                style={{ height: "1.125rem", width: "1.125rem" }}
+              >
+                {selectedBrands.includes(brand) && <Check className="h-3 w-3" />}
+              </span>
+              <input
+                type="checkbox"
+                className="sr-only"
+                checked={selectedBrands.includes(brand)}
+                onChange={() => toggleBrand(brand)}
+              />
+              {brand}
+            </label>
+          ))}
+        </div>
+      </div>
+
+      <div className="border-t border-border pt-5">
+        <h3 className="text-sm font-bold text-foreground">Accessories &amp; Parts</h3>
+        <div className="mt-3 flex flex-col gap-2">
+          {gearAndPartsBrands.map((brand) => (
             <label key={brand} className="flex cursor-pointer items-center gap-2.5 text-sm text-muted-foreground">
               <span
                 className={`flex h-4.5 w-4.5 items-center justify-center rounded border transition ${
